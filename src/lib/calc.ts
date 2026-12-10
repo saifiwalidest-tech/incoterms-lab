@@ -1,0 +1,3 @@
+export const base={goods:400000,inlandDE:3000,sea:12000,insurance:2000,unloading:1500,inlandDZ:2500,duty:20000,customs:1000};
+export function buyerCost(term:string,b=base){const all=Object.values(b).reduce((a,v)=>a+v,0);const seller:Record<string,(keyof typeof b)[]>={EXW:[],FCA:['inlandDE'],FOB:['inlandDE'],CFR:['inlandDE','sea'],CIF:['inlandDE','sea','insurance'],DAP:['inlandDE','sea','insurance','inlandDZ'],DDP:['inlandDE','sea','insurance','inlandDZ','duty','customs']};return all-(seller[term]||[]).reduce((a,k)=>a+b[k],0)}
+export function totalLanded(term:string){const b={...base};return b.goods+(term==='EXW'?0:0)+(b.inlandDE+b.sea+b.insurance+b.unloading+b.inlandDZ+b.duty+b.customs)}
